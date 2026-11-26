@@ -1,0 +1,41 @@
+#ifndef matrix_operations
+#define matrix_operations
+
+
+
+#include <iostream>
+#include <vector>
+
+using std::vector;
+
+
+class Matrix {
+public:
+        int Row = 0;    int Col = 0;
+        vector<vector<double>> M;
+        Matrix(int row, int col, vector<vector<double>> matrix){
+                Row = row;
+                Col = col;
+                M = matrix;
+        }
+
+        void get_matrix(){
+                M.clear();
+                cin>>Row>>Col;
+                for (int i=0; i<Row; i++){
+                        vector<double> _row(Col, 0.0);
+                        for (int j=0; j<Col; j++){
+                                cin>>_row[j];
+                        }
+                        M.push_back(_row);
+                }
+        }
+};
+ 
+
+Matrix add(Matrix const &A, Matrix const &B);
+
+
+#endif
+
+

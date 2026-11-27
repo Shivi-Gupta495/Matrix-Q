@@ -22,6 +22,7 @@ public:
         void get_matrix(){
                 M.clear();
                 cin>>Row>>Col;
+		cout<<endl;
                 for (int i=0; i<Row; i++){
                         vector<double> _row(Col, 0.0);
                         for (int j=0; j<Col; j++){
@@ -29,7 +30,18 @@ public:
                         }
                         M.push_back(_row);
                 }
+		cout<<endl;
         }
+	void print_matrix(){
+		for (int i=0; i<Row; i++){
+                	for (int j=0; j<Col; j++){
+                        	cout<<M[i][j]<<" ";
+                	}
+                	cout<<endl;
+        	}
+	}
+	
+	Matrix operator+(const Matrix &B) const;
 };
  
 

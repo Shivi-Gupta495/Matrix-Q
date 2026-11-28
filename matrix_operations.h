@@ -42,6 +42,7 @@ public:
 	}
 	
 	Matrix operator+(const Matrix &B) const;
+	Matrix operator*(const Matrix &B) const;
 };
  
 

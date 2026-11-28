@@ -10,6 +10,6 @@ int main(){
 	Matrix B(0,0,{});
 	B.get_matrix();
 	cout<<endl;
-	Matrix C = A+B;
+	Matrix C = A*B;
 	C.print_matrix();
 }

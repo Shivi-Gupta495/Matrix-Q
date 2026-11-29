@@ -47,3 +47,49 @@ Matrix Matrix::operator*(const Matrix &B) const{
 	Matrix C(Row, B.Col, mat);
 	return C;
 }
+
+vector<double> multiply_row(double k, vector<double> R){
+	for (int j=0; j<R.size(); j++){
+		R[j] *= k;
+	}
+	return R;
+}
+
+Matrix inv(Matrix A){
+	if ((A.Row == A.Col)&&(A.Row !=0)){
+		Matrix B(0,0,{});
+		B.identity_matrix(A.Row);
+		for (int i= 0; i<A.Row; i++){
+			if (A.M[i][i] ==0){
+				int x= i+1;
+				for (; x<A.Col; x++){
+					if (A.M[x][i] != 0){
+						A.M[x].swap(A.M[i]);
+						B.M[x].swap(B.M[i]);
+						break;
+					} 
+				}
+				if (x==A.Col){
+				cout<<"The matrix is not invertible.";
+        			return Matrix(0, 0, {});
+				}
+			}
+			B.M[i] = multiply_row(1.0/A.M[i][i], B.M[i]);
+			A.M[i] = multiply_row(1.0/A.M[i][i], A.M[i]); 
+			for (int j=0; j<A.Row; j++){
+				if (j==i) continue;
+				Matrix R1(1, A.Col, {A.M[j]});
+				Matrix R2(1, A.Col, {multiply_row(-A.M[j][i], A.M[i])});
+				
+				Matrix P1(1, A.Col, {B.M[j]});
+                                Matrix P2(1, A.Col, {multiply_row(-A.M[j][i], B.M[i])});
+                                B.M[j] = (P1+P2).M[0];
+				A.M[j] = (R1+R2).M[0];
+			}
+		}
+		return B;
+	}
+	cout<<"The matrix must be non-empty and square to be invertible.";
+	return Matrix(0, 0, {});
+}
+

@@ -12,7 +12,7 @@ using std::vector;
 class Matrix {
 public:
         int Row = 0;    int Col = 0;
-        vector<vector<double>> M;
+        vector<vector<double>> M = {};
         Matrix(int row, int col, vector<vector<double>> matrix){
                 Row = row;
                 Col = col;
@@ -43,11 +43,17 @@ public:
 	
 	Matrix operator+(const Matrix &B) const;
 	Matrix operator*(const Matrix &B) const;
+	void identity_matrix(int n){
+		vector<vector<double>> mat(n, vector<double>(n, 0.0));
+		for (int i=0; i<n; i++) mat[i][i] = 1.0;
+		M = mat;
+		Row = n;
+		Col = n;
+	}
 };
  
 
-Matrix add(Matrix const &A, Matrix const &B);
-
+Matrix inv(Matrix A);
 
 #endif
 

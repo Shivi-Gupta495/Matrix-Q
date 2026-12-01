@@ -1,5 +1,7 @@
 #include <iostream>
+#include <cmath>
 #include <vector>
+using std::abs;
 using namespace std;
 #include "matrix_operations.h"
 
@@ -56,14 +58,15 @@ vector<double> multiply_row(double k, vector<double> R){
 }
 
 Matrix inv(Matrix A){
+	double pvt = 1e-11;
 	if ((A.Row == A.Col)&&(A.Row !=0)){
 		Matrix B(0,0,{});
 		B.identity_matrix(A.Row);
 		for (int i= 0; i<A.Row; i++){
-			if (A.M[i][i] ==0){
+			if (abs(A.M[i][i]) <=pvt){
 				int x= i+1;
 				for (; x<A.Col; x++){
-					if (A.M[x][i] != 0){
+					if (abs(A.M[x][i]) > pvt){
 						A.M[x].swap(A.M[i]);
 						B.M[x].swap(B.M[i]);
 						break;

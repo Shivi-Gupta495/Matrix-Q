@@ -57,6 +57,20 @@ vector<double> multiply_row(double k, vector<double> R){
 	return R;
 }
 
+Matrix Matrix::L(){
+	if (!((Row==Col)&&(Row!=0))) return Matrix(0, 0, {});
+	Matrix A(Row, Row, vector<vector<double>> mat(Row, vector<double>(Row, 0.0));
+	for (int i = 0; i<Row; i++) A.M[i][i]  = 1;
+	Matrix B(Row, Row, M);
+	for (int k=0; k<Row-1; k++){
+		for (int i=k+1; i<Row; i++){
+			A.M[i][k] = B.M[i][k]/B.M[k][k];
+			B.M[i] = B.M[i] + multiply_row(-1.0*B.M[i][k]/B.M[k][k], B.M[k]);
+		}
+	}
+	return A;
+}
+
 Matrix inv(Matrix A){
 	double pvt = 1e-11;
 	if ((A.Row == A.Col)&&(A.Row !=0)){

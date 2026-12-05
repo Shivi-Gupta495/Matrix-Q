@@ -10,7 +10,8 @@ int main(){
 //	Matrix B(0,0,{});
 //	B.get_matrix();
 //	cout<<endl;
-//	Matrix C = A*B;
-	Matrix C = inv(A);	
+	Matrix B(0,0,{});
+        B.get_matrix();
+	Matrix C = lin_eqn_sol(A, B);
 	C.print_matrix();
 }
